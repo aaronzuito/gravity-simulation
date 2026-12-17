@@ -15,36 +15,32 @@ Loads OpenGL function pointers at runtime so your program can use OpenGL 4.6 Cor
 1. Include the header:
    ```c
    #include <glad/glad.h>
-   ```
-   ```
 2. Create an OpenGL context first (e.g. with GLFW or SDL).
 
 3. Load the functions:
-```
 ```
 if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
     fprintf(stderr, "Failed to load GLAD\n");
     return -1;
 }
 ```
-```
 Or, to let glad open the system GL library itself:
-```
 ```
 gladLoadGL();
 ```
 4. Compile with glad.c:
-```
 # Linux
+```
 gcc main.c glad.c -o app -lGL -ldl
+```
 
 # Windows (MinGW)
+```
 gcc main.c glad.c -o app.exe -lopengl32
-
+```
 # macOS
+```
 clang main.c glad.c -o app -framework OpenGL
-```
-```
 ```
 
 
